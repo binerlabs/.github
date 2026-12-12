@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/banner-narrow.svg?v=88a7e902"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/banner.svg?v=710c4fe1" width="100%" alt="Biner Labs, a software factory for Apple platforms, with the mascots of Gillow, Lightjar, Runbloom, HypeDeck and Raftly"></picture>
+  <picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/banner-narrow.svg?v=f4e3e9e1"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/banner.svg?v=8344f5cb" width="100%" alt="Biner Labs, independent app studio for Apple platforms. App artwork for Upbee, Raftly, Runbloom, Steadylist and HypeDeck."></picture>
 </p>
 
 <h2 align="center">
@@ -7,11 +7,11 @@
 </h2>
 
 <p align="center">
-  Biner Labs is a software factory focused on native Apple apps. Each product starts with a problem people run into and goes through one shared production pipeline, so what we learn on one carries into the next. Today we build for iPhone and iPad in Swift and SwiftUI.
+  Biner Labs is an independent app studio in Jakarta. We build native apps for iPhone and iPad with Swift and SwiftUI.
 </p>
 
 <p align="center">
-  <picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/stats-narrow.svg?v=1be712bb"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/stats.svg?v=e3646621" width="824" alt="5 products in the portfolio. 50 App Store locales. 500+ automated tests. 3 days fastest first commit to release build"></picture>
+  <picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/stats-narrow.svg?v=da13e00e"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/stats.svg?v=f8c3cc6a" width="824" alt="5 live App Store apps. 4 apps for iPad. 44 languages across our apps. 1 founder"></picture>
 </p>
 
 <h3 align="center">
@@ -19,11 +19,11 @@
 </h3>
 
 <p align="center">
-  <a href="https://gillow.binerlabs.com/"><picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-gillow.svg?v=8459b6f2"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-gillow-wide.svg?v=cfdb6d52" width="824" alt="Gillow (Health, in development). Problem: Busy days make it easy to fall behind on water. Our answer: Drink logging and reminders, with Gil the axolotl for company."></picture></a>
-  <a href="https://lightjar.binerlabs.com/"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-lightjar.svg?v=8d4b8303" width="410" alt="Lightjar (Wellbeing, coming soon). Problem: Stress and endless scrolling can leave you needing a lift. Our answer: Short, kind quotes picked for how you feel, right on your Home Screen."></a>
-  <a href="https://runbloom.binerlabs.com/"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-runbloom.svg?v=075dde80" width="410" alt="Runbloom (Fitness, coming soon). Problem: Keeping a running habit going is hard once the first excitement fades. Our answer: Every run grows a plant, so you can watch your progress become a garden."></a>
-  <a href="https://hypedeck.binerlabs.com/"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-hypedeck.svg?v=43846575" width="410" alt="HypeDeck (Party game, coming soon). Problem: A get-together needs a game anyone can join right away. Our answer: Charades on your forehead, with themed decks and a ticking clock."></a>
-  <a href="https://raftly.binerlabs.com/"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-raftly.svg?v=05b6358f" width="410" alt="Raftly (Relationships, coming soon). Problem: Busy weeks crowd out real conversations between partners. Our answer: One question a day for both of you, and a private thread to talk it over."></a>
+  <a href="https://apps.apple.com/us/app/upbee-alarm-clock-missions/id6840458378"><picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-upbee.svg?v=934f6317"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-upbee-wide.svg?v=50e5955e" width="824" alt="Upbee (Health &amp; Fitness). Available on the App Store. Problem: It&#x27;s easy to hit snooze half asleep. Our answer: Wake up with a mission. Alarms require Upbee Pro."></picture></a>
+  <a href="https://apps.apple.com/us/app/raftly-questions-for-couples/id6832228041"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-raftly.svg?v=3ce62c4e" width="410" alt="Raftly (Lifestyle). Available on the App Store. Problem: It&#x27;s hard to make time to talk when life gets busy. Our answer: Answer the same daily question as your partner, then talk it over in private."></a>
+  <a href="https://apps.apple.com/us/app/runbloom-running-tracker/id6833698616"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-runbloom.svg?v=704a62d0" width="410" alt="Runbloom (Health &amp; Fitness). Available on the App Store. Problem: Keeping up a running habit can get harder after the first few runs. Our answer: Grow a plant every time you log a run. Requires Runbloom Pro."></a>
+  <a href="https://apps.apple.com/us/app/steadylist-ai-voice-to-do-list/id6839992707"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-steadylist.svg?v=5f6e684b" width="410" alt="Steadylist (Productivity). Available on the App Store. Problem: A scattered to-do list makes it hard to plan your day. Our answer: Speak, type or scan tasks into a daily plan. Requires a subscription."></a>
+  <a href="https://apps.apple.com/us/app/hypedeck-charades-party-game/id6832456799"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/card-hypedeck.svg?v=07b4a094" width="410" alt="HypeDeck (Games). Available on the App Store. Problem: A get-together needs a game anyone can join right away. Our answer: Hold your phone to your forehead and guess the clues your friends act out."></a>
 </p>
 
 <h3 align="center">
@@ -31,7 +31,7 @@
 </h3>
 
 <p align="center">
-  <picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/pipeline-narrow.svg?v=18d46184"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/pipeline.svg?v=144de813" width="824" alt="How the factory works: Problem, Design, Build, Test, Launch, Localize"></picture>
+  <picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/pipeline-narrow.svg?v=b55a2cb6"><img src="https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets/pipeline.svg?v=0cb96858" width="824" alt="How the factory works: Problem, Design, Build, Test, Launch, Localize"></picture>
 </p>
 
 <p align="center">

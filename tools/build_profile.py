@@ -3,8 +3,9 @@
 Usage: python3 tools/build_profile.py path/to/Montserrat[wght].ttf
 Needs fonttools and uharfbuzz.
 
-To add an app, put <slug>-mascot.png (transparent) and <slug>-icon.png (square)
-in tools/art/, add a row to APPS, and run this again.
+To add an app, put its square App Store icon in tools/art/<slug>-icon.png,
+add it to APPS and BANNER, and run this again. If transparent mascot art exists,
+put it in tools/art/<slug>-mascot.png and set its display height in APPS.
 """
 import base64
 import hashlib
@@ -18,7 +19,6 @@ import uharfbuzz as hb
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / "tools" / "art"
@@ -27,38 +27,44 @@ RAW = "https://raw.githubusercontent.com/binerlabs/.github/main/profile/assets"
 
 # Everything on the page comes from the lists below. Run this script again after changing them.
 
-# Newest app first: the cards follow this order. With an odd number of apps the newest one gets the wide card.
+# Keep the featured app first. When the number of cards is odd, it gets the wide card.
+# Listings and icons come from the studio's live App Store catalog.
 APPS = [
-    dict(slug="gillow", name="Gillow", category="Health", status="In development",
-         problem="Busy days make it easy to fall behind on water.",
-         answer="Drink logging and reminders, with Gil the axolotl for company.",
-         link="https://gillow.binerlabs.com/", colours=("#11868F", "#0A5566"), ink="#FFFFFF", mascot=238),
-    dict(slug="lightjar", name="Lightjar", category="Wellbeing", status="Coming soon",
-         problem="Stress and endless scrolling can leave you needing a lift.",
-         answer="Short, kind quotes picked for how you feel, right on your Home Screen.",
-         link="https://lightjar.binerlabs.com/", colours=("#323873", "#12152F"), ink="#FFFFFF", mascot=226),
-    dict(slug="runbloom", name="Runbloom", category="Fitness", status="Coming soon",
-         problem="Keeping a running habit going is hard once the first excitement fades.",
-         answer="Every run grows a plant, so you can watch your progress become a garden.",
-         link="https://runbloom.binerlabs.com/", colours=("#218A4B", "#125634"), ink="#FFFFFF", mascot=222),
-    dict(slug="hypedeck", name="HypeDeck", category="Party game", status="Coming soon",
+    dict(slug="upbee", name="Upbee", category="Health & Fitness",
+         problem="It's easy to hit snooze half asleep.",
+         answer="Wake up with a mission. Alarms require Upbee Pro.",
+         link="https://apps.apple.com/us/app/upbee-alarm-clock-missions/id6840458378",
+         colours=("#FFC24C", "#F49A00"), ink="#2E1F00"),
+    dict(slug="raftly", name="Raftly", category="Lifestyle",
+         problem="It's hard to make time to talk when life gets busy.",
+         answer="Answer the same daily question as your partner, then talk it over in private.",
+         link="https://apps.apple.com/us/app/raftly-questions-for-couples/id6832228041",
+         colours=("#BC454D", "#85262F"), ink="#FFFFFF", mascot=212),
+    dict(slug="runbloom", name="Runbloom", category="Health & Fitness",
+         problem="Keeping up a running habit can get harder after the first few runs.",
+         answer="Grow a plant every time you log a run. Requires Runbloom Pro.",
+         link="https://apps.apple.com/us/app/runbloom-running-tracker/id6833698616",
+         colours=("#218A4B", "#125634"), ink="#FFFFFF", mascot=222),
+    dict(slug="steadylist", name="Steadylist", category="Productivity",
+         problem="A scattered to-do list makes it hard to plan your day.",
+         answer="Speak, type or scan tasks into a daily plan. Requires a subscription.",
+         link="https://apps.apple.com/us/app/steadylist-ai-voice-to-do-list/id6839992707",
+         colours=("#21664E", "#124635"), ink="#FFFFFF"),
+    dict(slug="hypedeck", name="HypeDeck", category="Games",
          problem="A get-together needs a game anyone can join right away.",
-         answer="Charades on your forehead, with themed decks and a ticking clock.",
-         link="https://hypedeck.binerlabs.com/", colours=("#FFD447", "#FFAA1D"), ink="#2E1F00", mascot=218),
-    dict(slug="raftly", name="Raftly", category="Relationships", status="Coming soon",
-         problem="Busy weeks crowd out real conversations between partners.",
-         answer="One question a day for both of you, and a private thread to talk it over.",
-         link="https://raftly.binerlabs.com/", colours=("#BC454D", "#85262F"), ink="#FFFFFF", mascot=212),
+         answer="Hold your phone to your forehead and guess the clues your friends act out.",
+         link="https://apps.apple.com/us/app/hypedeck-charades-party-game/id6832456799",
+         colours=("#FFD447", "#FFAA1D"), ink="#2E1F00", mascot=218),
 ]
 # Left to right in the banner. Every slug in APPS goes here too.
-BANNER = ["hypedeck", "raftly", "gillow", "runbloom", "lightjar"]
+BANNER = ["hypedeck", "raftly", "upbee", "runbloom", "steadylist"]
 
-# Counted from the app repositories on 2026-11-25. Recount before changing them.
+# Recount iPad compatibility and distinct supported languages when the catalog changes.
 STATS = [
-    (str(len(APPS)), "products in the portfolio"),
-    ("50", "App Store locales"),
-    ("500+", "automated tests"),
-    ("3 days", "fastest first commit to release build"),
+    (str(len(APPS)), "live App Store apps"),
+    ("4", "apps for iPad"),
+    ("44", "languages across our apps"),
+    ("1", "founder"),
 ]
 STAGES = [
     ("Problem", "Pick something people struggle with."),
@@ -66,12 +72,11 @@ STAGES = [
     ("Build", "Write it in native Swift, with its backend."),
     ("Test", "Audit it and run automated tests."),
     ("Launch", "Set up cloud, payments and the release."),
-    ("Localize", "Translate app and listing into 50 locales."),
+    ("Localize", "Translate the app and its listing."),
 ]
 HEADLINE = "We build products that solve everyday problems"
-INTRO = ("Biner Labs is a software factory focused on native Apple apps. Each product starts with a problem "
-         "people run into and goes through one shared production pipeline, so what we learn on one carries "
-         "into the next. Today we build for iPhone and iPad in Swift and SwiftUI.")
+INTRO = ("Biner Labs is an independent app studio in Jakarta. "
+         "We build native apps for iPhone and iPad with Swift and SwiftUI.")
 PROCESS = ("Every product follows the same 22 steps, from the first brief to App Store listings. "
            "A release has to pass automated tests before it goes out.")
 FOUNDER = ("ranggabiner", "https://github.com/ranggabiner")
@@ -85,15 +90,13 @@ def num(value):
 class Face:
     """One weight of the font, drawn as outlines so every viewer sees the same text."""
 
-    def __init__(self, path, weight):
-        buffer = io.BytesIO()
-        instantiateVariableFont(TTFont(path), {"wght": weight}).save(buffer)
-        data = buffer.getvalue()
-        self.font = TTFont(io.BytesIO(data))
-        self.shaper = hb.Font(hb.Face(data))
-        self.upm = self.font["head"].unitsPerEm
-        self.glyphs = self.font.getGlyphSet()
-        self.order = self.font.getGlyphOrder()
+    def __init__(self, font, face, weight):
+        location = {"wght": weight}
+        self.shaper = hb.Font(face)
+        self.shaper.set_variations(location)
+        self.upm = face.upem
+        self.glyphs = font.getGlyphSet(location=location)
+        self.order = font.getGlyphOrder()
 
     def shape(self, text):
         buffer = hb.Buffer()
@@ -156,26 +159,29 @@ def banner(bold, light, medium, narrow):
     words = bold.path("BINER", left, baseline, size, "#FFFFFF") + light.path(
         "LABS", left + bold.width("BINER", size), baseline, size, "#FFFFFF")
     if narrow:
-        words += medium.centred("SOFTWARE FACTORY", width / 2, 218, 38, "#BFDDFF", tracking=6)
+        words += medium.centred("INDEPENDENT APP STUDIO", width / 2, 218, 38, "#BFDDFF", tracking=6)
         words += medium.centred("FOR APPLE PLATFORMS", width / 2, 272, 38, "#BFDDFF", tracking=6)
     else:
-        words += medium.centred("SOFTWARE FACTORY FOR APPLE PLATFORMS", width / 2, 180, 25, "#BFDDFF", tracking=6)
+        words += medium.centred("INDEPENDENT APP STUDIO FOR APPLE PLATFORMS", width / 2, 180, 25, "#BFDDFF", tracking=6)
 
-    heights = {app["slug"]: app["mascot"] for app in APPS}
+    apps = {app["slug"]: app for app in APPS}
     scale, margin = (0.66, 26) if narrow else (1, 50)
     sprites = []
     for slug in BANNER:
-        uri, w, h = png(f"{slug}-mascot.png")
-        tall = heights[slug] * scale
-        sprites.append((uri, w * tall / h, tall))
-    gap = (width - 2 * margin - sum(s[1] for s in sprites)) / (len(sprites) - 1)
-    x, shadows, mascots = margin, "", ""
-    for index, (uri, w, h) in enumerate(sprites):
+        mascot = apps[slug].get("mascot")
+        uri, w, h = png(f'{slug}-{"mascot" if mascot else "icon"}.png')
+        tall = (mascot or 182) * scale
+        sprites.append((slug, uri, w * tall / h, tall, mascot))
+    gap = (width - 2 * margin - sum(sprite[2] for sprite in sprites)) / (len(sprites) - 1)
+    x, shadows, artwork = margin, "", ""
+    for index, (slug, uri, w, h, mascot) in enumerate(sprites):
         delay = num(-0.65 * index)
+        y = floor - h
         shadows += (f'<ellipse class="shadow" style="animation-delay:{delay}s" cx="{num(x + w / 2)}" cy="{floor + 6}" '
                     f'rx="{num(w * 0.34)}" ry="9" fill="#000" fill-opacity=".5"/>')
-        mascots += (f'<g class="bob" style="animation-delay:{delay}s"><image href="{uri}" x="{num(x)}" '
-                    f'y="{num(floor - h)}" width="{num(w)}" height="{num(h)}"/></g>')
+        image = (f'<image href="{uri}" x="{num(x)}" y="{num(y)}" width="{num(w)}" height="{num(h)}"/>'
+                 if mascot else rounded_icon(slug, uri, x, y, h, "#FFFFFF"))
+        artwork += f'<g class="bob" style="animation-delay:{delay}s">{image}</g>'
         x += w + gap
 
     stars = ""
@@ -208,8 +214,8 @@ def banner(bold, light, medium, narrow):
 <g clip-path="url(#frame)"><rect width="{width}" height="{height}" fill="url(#sky)"/>
 <circle class="glow-a" cx="40" cy="0" r="340" fill="url(#blue-a)"/>
 <circle class="glow-b" cx="{width - 20}" cy="{height + 10}" r="360" fill="url(#blue-b)"/>
-{stars}{words}{shadows}{mascots}</g>"""
-    return svg(width, height, "Biner Labs. A software factory for Apple platforms.", body)
+{stars}{words}{shadows}{artwork}</g>"""
+    return svg(width, height, "Biner Labs. Independent app studio for Apple platforms.", body)
 
 
 def panel(x, y, width, height):
@@ -275,12 +281,16 @@ def arrow(x, ink):
             'stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def icon(slug, x, y, size, ink):
-    box = f'x="{x}" y="{y}" width="{size}" height="{size}"'
+def rounded_icon(slug, uri, x, y, size, ink):
+    box = f'x="{num(x)}" y="{num(y)}" width="{num(size)}" height="{num(size)}"'
     radius = round(size * 0.233)
-    return (f'<clipPath id="icon"><rect {box} rx="{radius}"/></clipPath>'
-            f'<image href="{png(f"{slug}-icon.png")[0]}" {box} clip-path="url(#icon)"/>'
+    return (f'<clipPath id="icon-{slug}"><rect {box} rx="{radius}"/></clipPath>'
+            f'<image href="{uri}" {box} clip-path="url(#icon-{slug})"/>'
             f'<rect {box} rx="{radius}" fill="none" stroke="{ink}" stroke-opacity=".22" stroke-width="3"/>')
+
+
+def icon(slug, x, y, size, ink):
+    return rounded_icon(slug, png(f"{slug}-icon.png")[0], x, y, size, ink)
 
 
 def pills(bold, labels, x, y, ink):
@@ -313,13 +323,13 @@ def tile(width, height, label, colours, content, style=""):
 
 
 def describe(app):
-    return (f'{app["name"]} ({app["category"]}, {app["status"].lower()}). '
+    return (f'{app["name"]} ({app["category"]}). Available on the App Store. '
             f'Problem: {app["problem"]} Our answer: {app["answer"]}')
 
 
-def card(bold, medium, app, newest):
+def card(bold, medium, app, featured):
     ink = app["ink"]
-    labels = [app["category"], app["status"]]
+    labels = ["Featured", app["category"], "App Store"] if featured else [app["category"], "App Store"]
     content = (icon(app["slug"], 40, 40, 140, ink) + bold.path(app["name"], 212, 100, 52, ink)
                + pills(bold, labels, 212, 126, ink) + arrow(756, ink)
                + passage(bold, medium, "PROBLEM", app["problem"], 40, 236, 740, ink)
@@ -329,19 +339,27 @@ def card(bold, medium, app, newest):
 
 def wide_card(bold, medium, app):
     width, height, ink = 1664, 400, app["ink"]
-    mascot, w, h = png(f'{app["slug"]}-mascot.png')
+    slug, mascot = app["slug"], app.get("mascot")
     tall = 318
-    across = w * tall / h
-    left = width - across - 84
+    if mascot:
+        uri, w, h = png(f"{slug}-mascot.png")
+        across = w * tall / h
+    else:
+        across = tall
+    left, top = width - across - 84, height - tall - 28
     column = (left - 46 - 40) / 2
-    labels = ["Newest", app["category"], app["status"]]
+    labels = ["Featured", app["category"], "App Store"]
+    artwork = (f'<image href="{uri}" x="{num(left)}" y="{top}" width="{num(across)}" height="{tall}"/>'
+               if mascot else icon(slug, left, top, tall, ink))
     friend = (f'<ellipse cx="{num(left + across / 2)}" cy="{height - 24}" rx="{num(across * 0.32)}" ry="9" fill="#000" fill-opacity=".28"/>'
-              f'<g class="bob"><image href="{mascot}" x="{num(left)}" y="{height - tall - 28}" width="{num(across)}" height="{tall}"/></g>')
+              f'<g class="bob">{artwork}</g>')
     style = ('<style>.bob{animation:bob 3.2s ease-in-out infinite}'
              '@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}'
              '@media (prefers-reduced-motion:reduce){.bob{animation:none}}</style>')
-    content = (icon(app["slug"], 46, 44, 148, ink) + bold.path(app["name"], 228, 108, 62, ink)
-               + pills(bold, labels, 228, 136, ink) + friend + arrow(width - 64, ink)
+    heading_x = 228 if mascot else 46
+    content = (icon(slug, 46, 44, 148, ink) if mascot else "")
+    content += (bold.path(app["name"], heading_x, 108, 62, ink)
+                + pills(bold, labels, heading_x, 136, ink) + friend + arrow(width - 64, ink)
                + passage(bold, medium, "PROBLEM", app["problem"], 46, 262, column - 30, ink)
                + passage(bold, medium, "OUR ANSWER", app["answer"], 46 + column + 20, 262, column, ink))
     return tile(width, height, describe(app), app["colours"], content, style)
@@ -364,16 +382,15 @@ def centred(content, tag="p"):
 
 
 def main():
-    font = sys.argv[1]
-    bold, light, medium = Face(font, 800), Face(font, 300), Face(font, 600)
+    data = Path(sys.argv[1]).read_bytes()
+    font, face = TTFont(io.BytesIO(data)), hb.Face(data)
+    bold, light, medium = (Face(font, face, weight) for weight in (800, 300, 600))
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob("*.svg"):
-        old.unlink()
 
     names = ", ".join(a["name"] for a in APPS[:-1]) + f' and {APPS[-1]["name"]}'
     top = responsive(publish("banner.svg", banner(bold, light, medium, False)),
                      publish("banner-narrow.svg", banner(bold, light, medium, True)), "100%",
-                     f"Biner Labs, a software factory for Apple platforms, with the mascots of {names}")
+                     f"Biner Labs, independent app studio for Apple platforms. App artwork for {names}.")
     numbers = responsive(publish("stats.svg", stats(bold, medium, False)),
                          publish("stats-narrow.svg", stats(bold, medium, True)), 824,
                          ". ".join(f"{value} {text}" for value, text in STATS))
@@ -383,9 +400,9 @@ def main():
 
     cards = []
     for position, app in enumerate(APPS):
-        newest = position == 0 and len(APPS) % 2 == 1
-        small = publish(f'card-{app["slug"]}.svg', card(bold, medium, app, newest))
-        if newest:
+        featured = position == 0
+        small = publish(f'card-{app["slug"]}.svg', card(bold, medium, app, featured))
+        if featured and len(APPS) % 2 == 1:
             wide = publish(f'card-{app["slug"]}-wide.svg', wide_card(bold, medium, app))
             image = responsive(wide, small, 824, describe(app))
         else:
